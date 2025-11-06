@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Ciclo - Registro Diario</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Font Awesome para los iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="icon" href="fertility-app/Images/heart-favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <!-- ============================================ -->
+  <!-- HEADER: Logo, título y navegación por tabs -->
+  <!-- ============================================ -->
+  <header class="header">
+    <div class="logo">
+      <div class="icono"><i class="fa-solid fa-heart" style="color: #f6339a;"></i></div>
+      <h1>Mi Ciclo</h1>
+      <p>Seguimiento de fertilidad y ciclo menstrual</p>
+    </div>
+
+    <!-- Checkbox oculto para controlar el menú (solo CSS) -->
+    <input type="checkbox" id="menu-toggle" class="menu-toggle">
+
+    <!-- Botón hamburguesa (solo visible en móvil) -->
+    <label for="menu-toggle" class="hamburger">
+      <i class="fa-solid fa-bars"></i>
+    </label>
+
+    <!-- Navegación con tabs -->
+    <nav class="tabs">
+      <button>Calendario</button>
+      <button>Estadísticas</button>
+      <button class="active">Registro Diario</button>
+      <button>Hábitos</button>
+    </nav>
+  </header>
+
+  <!-- ============================================ -->
+  <!-- CONTENEDOR PRINCIPAL: Registro Diario -->
+  <!-- ============================================ -->
+  <main class="registro-container">
+    
+    <!-- ============================================ -->
+    <!-- CARD IZQUIERDA: Seleccionar Día -->
+    <!-- ============================================ -->
+    <section class="seleccionar-dia-card">
+      <div class="card-header">
+        <i class="fa-regular fa-calendar"></i>
+        <h2>Seleccionar Día</h2>
+      </div>
+      <p class="card-subtitle">Elige un día para registrar información</p>
+
+      <!-- Calendario -->
+      <div class="calendario">
+        <div class="calendario-header">
+          <button class="nav-btn"><i class="fa-solid fa-chevron-left"></i></button>
+          <span class="mes-anio">November 2025</span>
+          <button class="nav-btn"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+
+        <!-- Días de la semana -->
+        <div class="dias-semana">
+          <span>Su</span>
+          <span>Mo</span>
+          <span>Tu</span>
+          <span>We</span>
+          <span>Th</span>
+          <span>Fr</span>
+          <span>Sa</span>
+        </div>
+
+        <!-- Grid de días del mes -->
+        <div class="dias-grid">
+          <span class="dia-otro-mes">26</span>
+          <span class="dia-otro-mes">27</span>
+          <span class="dia-otro-mes">28</span>
+          <span class="dia-otro-mes">29</span>
+          <span class="dia-otro-mes">30</span>
+          <span class="dia-otro-mes">31</span>
+          <span class="dia">1</span>
+          <span class="dia">2</span>
+          <span class="dia">3</span>
+          <span class="dia">4</span>
+          <span class="dia">5</span>
+          <span class="dia seleccionado">6</span>
+          <span class="dia">7</span>
+          <span class="dia">8</span>
+          <span class="dia">9</span>
+          <span class="dia">10</span>
+          <span class="dia">11</span>
+          <span class="dia">12</span>
+          <span class="dia">13</span>
+          <span class="dia">14</span>
+          <span class="dia">15</span>
+          <span class="dia">16</span>
+          <span class="dia">17</span>
+          <span class="dia">18</span>
+          <span class="dia">19</span>
+          <span class="dia">20</span>
+          <span class="dia">21</span>
+          <span class="dia">22</span>
+          <span class="dia">23</span>
+          <span class="dia">24</span>
+          <span class="dia">25</span>
+          <span class="dia">26</span>
+          <span class="dia">27</span>
+          <span class="dia">28</span>
+          <span class="dia">29</span>
+          <span class="dia">30</span>
+          <span class="dia-otro-mes">1</span>
+          <span class="dia-otro-mes">2</span>
+          <span class="dia-otro-mes">3</span>
+          <span class="dia-otro-mes">4</span>
+          <span class="dia-otro-mes">5</span>
+          <span class="dia-otro-mes">6</span>
+        </div>
+      </div>
+
+      <!-- Fecha seleccionada y botón marcar período -->
+      <div class="fecha-seleccionada">jueves, 6 de noviembre de 2025</div>
+      <button class="marcar-periodo-btn">
+        <i class="fa-solid fa-droplet"></i>
+        Marcar periodo
+      </button>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SECCIÓN DERECHA: Cards Separadas -->
+    <!-- ============================================ -->
+    <aside class="registro-form-section">
+      
+      <!-- CARD: Estado de Ánimo -->
+      <div class="estado-animo-card">
+        <div class="card-header">
+          <h2>Estado de Ánimo</h2>
+        </div>
+        <p class="card-subtitle">¿Cómo te sientes hoy?</p>
+
+        <div class="estado-animo-opciones">
+          <button class="opcion-animo">
+            <i class="fa-regular fa-face-smile"></i>
+            <span>Feliz</span>
+          </button>
+          <button class="opcion-animo">
+            <i class="fa-regular fa-face-meh"></i>
+            <span>Normal</span>
+          </button>
+          <button class="opcion-animo">
+            <i class="fa-regular fa-face-frown"></i>
+            <span>Triste</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- CARD: Síntomas -->
+      <div class="sintomas-card">
+        <div class="card-header">
+          <i class="fa-solid fa-heart-pulse"></i>
+          <h2>Síntomas</h2>
+        </div>
+        <p class="card-subtitle">Selecciona los síntomas que experimentas</p>
+
+        <div class="sintomas-grid">
+          <label class="sintoma-checkbox">
+            <input type="checkbox">
+            <span>Calambres</span>
+          </label>
+          <label class="sintoma-checkbox">
+            <input type="checkbox">
+            <span>Dolor de cabeza</span>
+          </label>
+          <label class="sintoma-checkbox">
+            <input type="checkbox">
+            <span>Hinchazón</span>
+          </label>
+          <label class="sintoma-checkbox">
+            <input type="checkbox">
+            <span>Fatiga</span>
+          </label>
+          <label class="sintoma-checkbox">
+            <input type="checkbox">
+            <span>Náuseas</span>
+          </label>
+          <label class="sintoma-checkbox">
+            <input type="checkbox">
+            <span>Sensibilidad en senos</span>
+          </label>
+          <label class="sintoma-checkbox">
+            <input type="checkbox">
+            <span>Dolor de espalda</span>
+          </label>
+          <label class="sintoma-checkbox">
+            <input type="checkbox">
+            <span>Antojos</span>
+          </label>
+          <label class="sintoma-checkbox">
+            <input type="checkbox">
+            <span>Cambios de humor</span>
+          </label>
+          <label class="sintoma-checkbox">
+            <input type="checkbox">
+            <span>Acné</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- CARD: Notas -->
+      <div class="notas-card">
+        <div class="card-header">
+          <i class="fa-regular fa-note-sticky"></i>
+          <h2>Notas</h2>
+        </div>
+        <p class="card-subtitle">Añade cualquier observación adicional</p>
+
+        <textarea class="notas-textarea" placeholder="Escribe tus notas aquí..."></textarea>
+
+        <!-- Botón Guardar dentro de la card de Notas -->
+        <button class="guardar-btn">
+          <i class="fa-regular fa-heart"></i>
+          Guardar Registro
+        </button>
+      </div>
+
+    </aside>
+
+  </main>
+
+</body>
+</html>

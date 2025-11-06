@@ -1,0 +1,706 @@
+/* ============================================ */
+/* RESET Y CONFIGURACIÓN GLOBAL */
+/* ============================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #f8f1f8, #eef0fb);
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* ============================================ */
+/* HEADER: Logo, título y subtítulo */
+/* ============================================ */
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header .icono {
+  font-size: 2.5rem;
+}
+
+.header h1 {
+  color: #f6339a;
+  font-weight: 600;
+  padding-bottom: 1rem;
+}
+
+.header p {
+  color: #4a5565;
+  font-size: 0.9rem;
+  padding-bottom: 1rem;
+}
+
+/* ============================================ */
+/* NAVEGACIÓN: Tabs superiores */
+/* ============================================ */
+.menu-toggle {
+  display: none;
+}
+
+.hamburger {
+  display: none;
+  background: #e60076;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.hamburger:hover {
+  background: #c70066;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+  background: #ececf0;
+  border-radius: 40px;
+  padding: 6px;
+  box-shadow: inset 0 1px 4px rgba(0,0,0,0.1);
+}
+
+.tabs button {
+  background: none;
+  border: none;
+  padding: 8px 55px;
+  border-radius: 40px;
+  font-weight: 500;
+  cursor: pointer;
+  color: #0a0a0a;
+  transition: 0.3s;
+}
+
+.tabs button.active {
+  background: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* ============================================ */
+/* CONTENEDOR PRINCIPAL: Registro Diario */
+/* ============================================ */
+.registro-container {
+  display: flex;
+  gap: 20px;
+  width: 90%;
+  max-width: 1100px;
+  margin-top: 40px;
+}
+
+/* ============================================ */
+/* CARD DE SELECCIONAR DÍA */
+/* ============================================ */
+.seleccionar-dia-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  padding: 25px;
+  flex: 1;
+}
+
+.seleccionar-dia-card .card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.seleccionar-dia-card .card-header i {
+  font-size: 1.3rem;
+  color: #f6339a;
+}
+
+.seleccionar-dia-card .card-header h2 {
+  font-size: 1.1rem;
+  color: #0a0a0a;
+  font-weight: 500;
+  margin: 0;
+}
+
+.seleccionar-dia-card .card-subtitle {
+  color: #717182;
+  font-size: 0.9rem;
+  margin-bottom: 25px;
+}
+
+/* ============================================ */
+/* CALENDARIO */
+/* ============================================ */
+.calendario {
+  margin-bottom: 20px;
+}
+
+.calendario-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  color: #717182;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 5px 10px;
+  transition: 0.3s;
+}
+
+.nav-btn:hover {
+  color: #f6339a;
+}
+
+.mes-anio {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #0a0a0a;
+}
+
+.dias-semana {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.dias-semana span {
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #717182;
+}
+
+.dias-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.dia,
+.dia-otro-mes {
+  text-align: center;
+  padding: 10px 5px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dia {
+  color: #0a0a0a;
+}
+
+.dia:hover {
+  background: #f8f1f8;
+}
+
+.dia-otro-mes {
+  color: #c5c5cf;
+}
+
+.dia.seleccionado {
+  background: #0a0a0a;
+  color: white;
+  font-weight: 600;
+}
+
+/* ============================================ */
+/* FECHA SELECCIONADA Y BOTÓN PERÍODO */
+/* ============================================ */
+.fecha-seleccionada {
+  color: #717182;
+  font-size: 0.9rem;
+  text-align: center;
+  margin: 20px 0 15px 0;
+}
+
+.marcar-periodo-btn {
+  width: 100%;
+  background: #f8f1f8;
+  border: 1px solid #e0e0e5;
+  border-color: #f6339a;
+  color: #f6339a;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: 0.3s;
+  box-shadow: 0 3px 10px rgba(1, 1, 1, 0.08);
+}
+
+.marcar-periodo-btn:hover {
+  background: #ffe9ff;
+  border-color: #d52784;
+  color: #ce0c73;
+}
+
+.marcar-periodo-btn i {
+  font-size: 1.2rem;
+}
+
+/* ============================================ */
+/* SECCIÓN DERECHA: Cards Separadas */
+/* ============================================ */
+.registro-form-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Estilos base para todas las cards de la sección derecha */
+.estado-animo-card,
+.sintomas-card,
+.notas-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  padding: 25px;
+}
+
+.estado-animo-card .card-header,
+.sintomas-card .card-header,
+.notas-card .card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.estado-animo-card .card-header i,
+.sintomas-card .card-header i,
+.notas-card .card-header i {
+  font-size: 1.3rem;
+  color: #f6339a;
+}
+
+.estado-animo-card .card-header h2,
+.sintomas-card .card-header h2,
+.notas-card .card-header h2 {
+  font-size: 1.1rem;
+  color: #0a0a0a;
+  font-weight: 500;
+  margin: 0;
+}
+
+.estado-animo-card .card-subtitle,
+.sintomas-card .card-subtitle,
+.notas-card .card-subtitle {
+  color: #717182;
+  font-size: 0.9rem;
+  margin-bottom: 15px;
+}
+
+/* ============================================ */
+/* ESTADO DE ÁNIMO */
+/* ============================================ */
+.estado-animo-opciones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.opcion-animo {
+  background: white;
+  border: 1px solid #e0e0e5;
+  border-radius: 10px;
+  padding: 15px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 500;
+  color: #717182;
+}
+
+.opcion-animo:first-child {
+   color: #11dd63;
+}
+
+.opcion-animo:nth-child(2) {
+   color: #2b7fff;
+}
+
+.opcion-animo:nth-child(3) {
+   color: #6a7282;
+}
+
+.opcion-animo:hover:first-child {
+  background: #e0ffeb;
+  border-color: #21ff6f;
+  color: #1eab1e;
+}
+
+.opcion-animo:hover:nth-child(2) {
+  background: #e5e6ff;
+  border-color: #494cff;
+  color: #564afd;
+}
+
+.opcion-animo:hover:nth-child(3) {
+  background: #f0f0f3;
+  border-color: #545460;
+  color: #4b4a57;
+}
+
+.opcion-animo i {
+  font-size: 1.8rem;
+}
+
+.opcion-animo span {
+  font-size: 0.85rem;
+}
+
+/* ============================================ */
+/* SÍNTOMAS */
+/* ============================================ */
+
+.sintomas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.sintoma-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #0a0a0a;
+  font-weight: 500;
+}
+
+.sintoma-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #ff34a0;
+}
+
+/* ============================================ */
+/* NOTAS */
+/* ============================================ */
+
+.notas-textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  border: 1px solid #e0e0e5;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-family: 'Poppins', sans-serif;
+  resize: vertical;
+  transition: 0.3s;
+}
+
+.notas-textarea:focus {
+  outline: none;
+  border-color: #f6339a;
+}
+
+.notas-textarea::placeholder {
+  color: #c5c5cf;
+}
+
+/* ============================================ */
+/* BOTÓN GUARDAR (dentro de card de Notas) */
+/* ============================================ */
+.guardar-btn {
+  width: 100%;
+  background: #ff5fb4;
+  border: none;
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: 0.3s;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  margin-top: 20px;
+}
+
+.guardar-btn:hover {
+  background: #ff2395;
+  box-shadow: 0 5px 15px rgba(246, 51, 154, 0.4);
+}
+
+.guardar-btn i {
+  font-size: 1.1rem;
+}
+
+/* ============================================ */
+/* RESPONSIVE: Adaptación para tablets */
+/* ============================================ */
+@media (max-width: 900px) {
+  .registro-container {
+    flex-direction: column;
+  }
+  
+  .tabs button {
+    padding: 8px 20px;
+    font-size: 0.85rem;
+  }
+
+  .estado-animo-opciones {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .sintomas-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .registro-form-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-top: 1rem;
+}
+
+   .marcar-periodo-btn {
+  background: #f8f1f8;
+  border-color: #f6339a;
+  color: #f6339a;
+  box-shadow: 0 5px 20px rgba(134, 134, 134, 0.2);
+}
+
+.marcar-periodo-btn:hover {
+  background: #ffe5ff;
+  border-color: #d52784;
+  color: #ce0c73;
+}
+
+}
+
+/* ============================================ */
+/* RESPONSIVE: Adaptación para móviles */
+/* ============================================ */
+@media (max-width: 600px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  .header {
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .header .logo {
+    position: relative;
+    padding-top: 10px;
+  }
+
+  .header .icono {
+    font-size: 2rem;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .header p {
+    font-size: 0.8rem;
+    padding-bottom: 0.5rem;
+  }
+
+  .hamburger {
+    display: inline-block;
+    position: absolute;
+    top: 0;
+    right: -2rem;
+    margin-top: 0;
+    background: linear-gradient(135deg, #f8f1f8, #eef0fb);
+    color: #0b0524;
+  }
+
+  .hamburger:hover {
+    background: linear-gradient(135deg, #f8f1f8, #eef0fb);
+  }
+
+  .tabs {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: 10px;
+    transform: none;
+    width: 250px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    padding: 10px;
+    z-index: 1000;
+    margin-top: 10px;
+  }
+
+  .menu-toggle:checked ~ .tabs {
+    display: flex;
+  }
+
+  .menu-toggle:checked ~ .hamburger i::before {
+    content: "\f00d";
+  }
+
+  .tabs button {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+    text-align: left;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    width: 100%;
+  }
+
+  .tabs button.active {
+    background: #ffe8fa;
+    color: #0a0a0a;
+  }
+
+  .registro-container {
+    width: 100%;
+    margin-top: 20px;
+    gap: 15px;
+  }
+
+  .seleccionar-dia-card,
+  .estado-animo-card,
+  .sintomas-card,
+  .notas-card {
+    padding: 15px;
+  }
+
+  .seleccionar-dia-card .card-header h2,
+  .estado-animo-card .card-header h2,
+  .sintomas-card .card-header h2,
+  .notas-card .card-header h2 {
+    font-size: 1rem;
+  }
+
+  .dias-grid {
+    gap: 5px;
+  }
+
+  .dia,
+  .dia-otro-mes {
+    padding: 8px 3px;
+    font-size: 0.85rem;
+  }
+
+  .registro-form-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding-top: 1rem;
+}
+
+  .estado-animo-opciones {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .opcion-animo {
+    padding: 12px 8px;
+  }
+
+  .opcion-animo i {
+    font-size: 1.5rem;
+  }
+
+  .opcion-animo span {
+    font-size: 0.8rem;
+  }
+
+  .sintomas-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .sintoma-checkbox {
+    font-size: 0.85rem;
+  }
+
+  .notas-textarea {
+    min-height: 80px;
+    font-size: 0.85rem;
+  }
+
+  .guardar-btn {
+    padding: 12px;
+    font-size: 0.95rem;
+  }
+}
+
+/* Para pantallas MUY pequeñas (menos de 360px) */
+@media (max-width: 360px) {
+  body {
+    padding: 15px 8px;
+  }
+
+  .seleccionar-dia-card,
+  .estado-animo-card,
+  .sintomas-card,
+  .notas-card {
+    padding: 12px;
+  }
+
+  .dias-grid {
+    gap: 3px;
+  }
+
+  .dia,
+  .dia-otro-mes {
+    padding: 6px 2px;
+    font-size: 0.8rem;
+  }
+
+  .estado-animo-opciones {
+    gap: 8px;
+  }
+
+  .opcion-animo {
+    padding: 10px 5px;
+  }
+
+  .opcion-animo i {
+    font-size: 1.3rem;
+  }
+
+  .sintoma-checkbox {
+    font-size: 0.8rem;
+  }
+
+  .sintoma-checkbox input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+  }
+}
